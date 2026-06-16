@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: rnaseq-deployment
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: rnaseq
+
+  template:
+    metadata:
+      labels:
+        app: rnaseq
+
+    spec:
+      containers:
+      - name: rnaseq
+        image: rnaseq-tools:v1
+        imagePullPolicy: Never
